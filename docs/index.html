@@ -8,25 +8,42 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔮</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500;1,600&family=Jost:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
   :root{
+    --ink:#efe8da;
+    --surface:#f9f5eb;
+    --surface-2:#f3ecdf;
+    --surface-3:#e5dccb;
+    --line: rgba(27,25,23,0.18);
+    --line-soft: rgba(27,25,23,0.10);
+    --garnet:#8a2846;
+    --garnet-soft:#5c2032;
+    --rail-bg: rgba(249,245,235,0.78);
+    --gold:#8a2846;
+    --gold-bright:#6e1f38;
+    --parchment:#1b1917;
+    --muted:#57524a;
+    --muted-2:#8c857a;
+    --font-display:'Space Grotesk', sans-serif;
+    --font-body:'Pretendard Variable', -apple-system, sans-serif;
+    --font-mono:'DM Mono', 'SFMono-Regular', Consolas, monospace;
+  }
+  /* The deck's own night palette, kept as the dark theme. */
+  :root[data-theme="dark"]{
     --ink:#150c14;
     --surface:#1f1420;
     --surface-2:#2a1b2c;
     --surface-3:#341f34;
     --line: rgba(201,162,75,0.22);
     --line-soft: rgba(239,227,205,0.10);
-    --garnet:#8a2846;
-    --garnet-soft:#5c2032;
+    --rail-bg: rgba(21,12,20,0.72);
     --gold:#c9a24b;
     --gold-bright:#e6cb7a;
     --parchment:#efe3cd;
     --muted:#a4927e;
     --muted-2:#7d6c5c;
-    --font-display:'Cormorant Garamond', 'Iowan Old Style', Georgia, serif;
-    --font-body:'Jost', 'Century Gothic', sans-serif;
-    --font-mono:'IBM Plex Mono', 'SFMono-Regular', Consolas, monospace;
   }
   *{ box-sizing:border-box; }
   html{ scroll-behavior:smooth; }
@@ -40,7 +57,7 @@
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
   }
-  ::selection{ background: var(--garnet); color: var(--parchment); }
+  ::selection{ background: var(--garnet); color: #efe3cd; }
   a{ color: inherit; text-decoration:none; }
   img{ max-width:100%; display:block; }
   section{ position:relative; }
@@ -54,10 +71,11 @@
   nav{
     position: sticky; top:0; z-index: 40;
     backdrop-filter: blur(10px);
-    background: rgba(21,12,20,0.72);
+    background: var(--rail-bg);
     border-bottom: 1px solid var(--line-soft);
   }
   .nav-row{ display:flex; align-items:center; justify-content:space-between; padding: 0.9rem 0; }
+  .brand .mark{ color: var(--gold); }
   .brand{ display:flex; align-items:center; gap:0.55rem; font-family: var(--font-display); font-weight:600; font-style:italic; font-size:1.25rem; color: var(--parchment); }
   .brand .mark{ width:20px; height:20px; }
   .nav-links{ display:flex; gap:2rem; margin:0 auto; font-size:0.8rem; color: var(--muted); }
@@ -94,9 +112,14 @@
   .hero-ctas{ display:flex; gap:0.9rem; flex-wrap:wrap; align-items:center; }
   .btn-primary{
     padding: 0.9rem 1.7rem; border-radius:999px;
-    background: linear-gradient(135deg, var(--gold), #a97f2f);
-    color:#1a1108; font-family: var(--font-body); font-weight:500; font-size:0.92rem;
-    box-shadow: 0 14px 30px -12px rgba(201,162,75,0.5);
+    background: var(--garnet);
+    color:#f3ece0; font-family: var(--font-body); font-weight:600; font-size:0.92rem;
+    box-shadow: 0 14px 30px -14px rgba(138,40,70,0.55);
+  }
+  .mode-btn{
+    border:1px solid var(--line); background: var(--surface-2); color: var(--parchment);
+    font-family: var(--font-mono); font-size:0.68rem; padding:0.28rem 0.72rem;
+    border-radius:999px; cursor:pointer;
   }
   .btn-ghost{
     padding: 0.9rem 1.5rem; border-radius:999px; border:1px solid var(--line);
@@ -266,7 +289,7 @@
   <div class="wrap nav-row">
     <div class="brand">
       <svg class="mark" viewBox="0 0 100 100" aria-hidden="true">
-        <path d="M50 20 A30 30 0 0 0 50 80 A22 30 0 0 1 50 20 Z" fill="#c9a24b"/>
+        <path d="M50 20 A30 30 0 0 0 50 80 A22 30 0 0 1 50 20 Z" fill="currentColor"/>
       </svg>
       LUNARCANA
     </div>
@@ -276,6 +299,7 @@
       <a href="#shots">화면</a>
       <a href="#persona">루나</a>
       <a href="#languages">언어</a>
+      <button class="mode-btn" id="modeBtn" type="button" aria-label="테마 전환">DARK</button>
     </div>
   </div>
 </nav>
@@ -481,5 +505,24 @@
   </div>
 </footer>
 
+<script>
+(function () {
+  // Cream unless the reader asks for the night deck; remembered site-wide.
+  var root = document.documentElement;
+  var btn = document.getElementById('modeBtn');
+  function isDark() { return root.getAttribute('data-theme') === 'dark'; }
+  function label() { btn.textContent = isDark() ? 'CREAM' : 'DARK'; }
+  try {
+    if (localStorage.getItem('km-theme') === 'dark') root.setAttribute('data-theme', 'dark');
+  } catch (e) {}
+  label();
+  btn.addEventListener('click', function () {
+    var next = isDark() ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('km-theme', next); } catch (e) {}
+    label();
+  });
+})();
+</script>
 </body>
 </html>
